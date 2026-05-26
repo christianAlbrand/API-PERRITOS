@@ -1,0 +1,225 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+    <title>Dog Adoption API</title>
+</head>
+<body>
+
+    <nav>
+        <h1>Dog Adoption API</h1>
+    </nav>
+
+    <div class="container">
+
+        <div class="hero">
+            <h2>Documentación de la API</h2>
+
+            <p>
+                API REST desarrollada con Django REST Framework
+                para gestionar perros, búsquedas, filtros,
+                adopciones y consultas dinámicas.
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <!-- TODOS LOS PERROS -->
+            <div class="card">
+
+                <div class="method">GET</div>
+
+                <div class="endpoint">
+                    /perros/
+                </div>
+
+                <div class="description">
+                    Obtiene todos los perros registrados.
+                </div>
+
+                <div class="section-title">
+                    Response
+                </div>
+
+<pre>
+{
+  "mensaje": "Perros obtenidos correctamente",
+  "total": 5,
+  "data": []
+}
+</pre>
+
+                <div class="status">
+                    <span>200 OK</span>
+                    <span>404 Not Found</span>
+                </div>
+
+            </div>
+
+            <!-- PERRO POR ID -->
+            <div class="card">
+
+                <div class="method">GET</div>
+
+                <div class="endpoint">
+                    /perros/1/
+                </div>
+
+                <div class="description">
+                    Obtiene un perro específico utilizando su ID.
+                </div>
+
+                <div class="section-title">
+                    Response
+                </div>
+
+<pre>
+{
+  "id": 1,
+  "nombre": "Walle",
+  "raza": "Pug",
+  "edad": 8
+}
+</pre>
+
+                <div class="status">
+                    <span>200 OK</span>
+                    <span>404 Not Found</span>
+                </div>
+
+            </div>
+
+            <!-- FILTRO POR RAZA -->
+            <div class="card">
+
+                <div class="method">GET</div>
+
+                <div class="endpoint">
+                    /perros/raza/pug/
+                </div>
+
+                <div class="description">
+                    Filtra perros utilizando la raza.
+                </div>
+
+                <div class="section-title">
+                    Response
+                </div>
+
+<pre>
+{
+  "mensaje": "Perros filtrados por raza",
+  "data": []
+}
+</pre>
+
+                <div class="status">
+                    <span>200 OK</span>
+                </div>
+
+            </div>
+
+            <!-- BUSQUEDA -->
+            <div class="card">
+
+                <div class="method">GET</div>
+
+                <div class="endpoint">
+                    /perros/buscar/wal/
+                </div>
+
+                <div class="description">
+                    Busca coincidencias parciales por nombre.
+                </div>
+
+                <div class="section-title">
+                    Response
+                </div>
+
+<pre>
+{
+  "mensaje": "Resultados de búsqueda",
+  "data": []
+}
+</pre>
+
+                <div class="status">
+                    <span>200 OK</span>
+                </div>
+
+            </div>
+
+            <!-- FILTROS -->
+            <div class="card">
+
+                <div class="method">GET</div>
+
+                <div class="endpoint">
+                    /perros/filtrar/
+                </div>
+
+                <div class="description">
+                    Permite filtrar perros usando query parameters.
+                </div>
+
+                <div class="section-title">
+                    Ejemplos
+                </div>
+
+<pre>
+/perros/filtrar/?edad_min=1&edad_max=5
+
+/perros/filtrar/?vacunado=true
+
+/perros/filtrar/?tamano=Pequeño
+
+/perros/filtrar/?ordenar=-peso
+</pre>
+
+                <div class="status">
+                    <span>200 OK</span>
+                    <span>400 Bad Request</span>
+                </div>
+
+            </div>
+
+            <!-- ADOPTABLES -->
+            <div class="card">
+
+                <div class="method">GET</div>
+
+                <div class="endpoint">
+                    /perros/adoptables/
+                </div>
+
+                <div class="description">
+                    Obtiene perros vacunados disponibles para adopción.
+                </div>
+
+                <div class="section-title">
+                    Response
+                </div>
+
+<pre>
+{
+  "mensaje": "Perros disponibles para adopción",
+  "data": []
+}
+</pre>
+
+                <div class="status">
+                    <span>200 OK</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
